@@ -1,5 +1,3 @@
-# Contributor's Guide
-
 Thank you for your interest in contributing! We're always appreciative when folks take the time to help improve `SeuratObject`.
 
 ## Initial Setup
@@ -80,40 +78,4 @@ Before submitting a pull request, please ensure that:
 **_The current test coverage for the package is a bit limited. While we encourage contributors to write unit tests for their changes, it is not mandatory. If no tests are introduced or updated, please include a small reproducible example of your fix/feature in the description of your pull request._
 
 When you feel that your work is finished, create a pull request by following GitHub's guide and request a review from [@rsatija](https://github.com/rsatija).
-
----
-
-# Maintainer's Guide
-
-Maintainers must be members of the [satijalab](https://github.com/satijalab) organization. This will give you write access to `seurat-object` repository. Thus, there's no need for the forking workflow described in the Contributor's Guide, as you can push feature/fix branches directly to the repository. 
-
-## Release Cycle
-
-### Cut a new release branch
-
-```bash
-git fetch origin
-git checkout -b release/{major.minor}
-git push origin release/{major.minor}
-```
-
-### Create a separate branch to prep the CRAN release
-
-```bash
-git checkout -b submit/{major.minor.version}
-```
-
-### Bump the version
-
-TK.
-
-#### Finalize the NEWS
-
-TK.
-
-### Push & Open a PR
-
-```bash
-git push origin submit/{major.minor.version}
-```
 
