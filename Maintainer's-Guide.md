@@ -1,4 +1,8 @@
-Maintainers must be members of the [satijalab](https://github.com/satijalab) organization. This will give you write access to `seurat-object` repository. Thus, there's no need for the forking workflow described in the Contributor's Guide, as you can push feature/fix branches directly to the repository. 
+This page is intended for members of the [satijalab](https://github.com/satijalab) organization.
+
+# Initial Setup
+
+TK.
 
 # Release Cycle
 
@@ -14,7 +18,7 @@ git checkout -b release/{major.minor}
 git push origin release/{major.minor}
 ```
 
-### Create a separate branch to prep the CRAN release
+### Prepare the package in a separate branch
 
 ```bash
 git checkout -b submit/{major.minor.version}
