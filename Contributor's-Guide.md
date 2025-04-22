@@ -1,8 +1,8 @@
 Thank you for your interest in contributing! We're always appreciative when folks take the time to help improve `SeuratObject`.
 
-## Initial Setup
+# Initial Setup
 
-This guide assumes that you have created your own fork of the `seurat-object` repository, cloned the repository on your local machine, and successfully installed it. Before getting started, there are a couple of other one-time setup steps you need to complete.
+This guide assumes that you have [created your own fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo#forking-a-repository) of the `seurat-object` repository, [cloned the repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo#cloning-your-forked-repository) on your local machine, and successfully installed it. Before getting started, there are a couple of other one-time setup steps you need to complete.
 
 1. Introduce yourself to Git by running the following commands in a terminal:
 
@@ -21,7 +21,7 @@ git remote add upstream git@github.com:satijalab/seurat-object.git
 
 This associates the name `upstream` with the official `seurat-object` repository. Note that when you cloned your fork, Git automatically associated it with the name `origin`. You need both of these _[remotes](https://help.github.com/en/categories/managing-remotes)_ because you will typically start with the latest version of `seurat-object` from `upstream` (the official repository), make changes locally, _push_ your changes to `origin` (your fork), and then submit a _pull request_ asking `seurat-object` to _merge_ your changes from `origin` into `upstream`.
 
-## Development workflow
+# Development workflow
 
 ### Start a new feature branch
 
