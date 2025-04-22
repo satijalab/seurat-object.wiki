@@ -1,8 +1,10 @@
-# Maintainer's Guide
-
 Maintainers must be members of the [satijalab](https://github.com/satijalab) organization. This will give you write access to `seurat-object` repository. Thus, there's no need for the forking workflow described in the Contributor's Guide, as you can push feature/fix branches directly to the repository. 
 
-## Release Cycle
+# Release Cycle
+
+## Major & Minor releases
+
+TK.
 
 ### Cut a new release branch
 
