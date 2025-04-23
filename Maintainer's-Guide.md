@@ -53,6 +53,7 @@ Final updates before submitting `SeuratObject` v{MAJOR}.{MINOR}.{PATCH} to CRAN 
 
 - [x] Bump version
 - [x] Finalize changelog
+- [ ] [Pre-Release Checks](https://github.com/satijalab/seurat/actions/workflows/release_checks.yaml)
 - [ ] [Reverse Dependency Checks](https://github.com/satijalab/seurat-object/actions/workflows/reverse_dependency_checks.yaml)
 - [ ] [win-builder](https://win-builder.r-project.org/) (R-release, R-devel, R-oldrel)
 - [ ] [macOS builder](https://mac.r-project.org/macbuilder/submit.html) (R-release, R-devel)
