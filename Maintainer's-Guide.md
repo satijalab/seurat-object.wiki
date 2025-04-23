@@ -10,19 +10,17 @@ One of the maintainer's main responsibilities is making sure that PRs are proper
 
 # Release Cycle
 
-Our release cycle follows a continuous delivery model backed by GitHub Actions. The main branch is always kept production‑ready, with automated tests and builds running on every push. We cut releases when we decide there are sufficient new features and fixes merged, or on a regular schedule (e.g., quarterly). Each release goes through a dedicated branch and final preparation before publication.
+Our release cycle follows a continuous delivery model backed by GitHub Actions. The `main` branch is always kept production‑ready, with automated checks running on every pull request & push. We cut releases when we decide there are sufficient new features and fixes merged, or on a regular schedule (e.g., quarterly). Each release goes through a dedicated branch and final preparation before publication, according to [GitLab Flow](https://docs.gitlab.co.jp/ee/topics/gitlab_flow.html#release-branches-with-gitlab-flow).
 
 ## Major & Minor releases
 
-On demand, we create minor release branches only when preparing software for external release. Each branch is named `release/{MAJOR}.{MINOR}` (e.g. `release/5.3`) and is forked from `main` as late as possible to minimize maintenance.
+On demand, we create minor release branches only when preparing a CRAN release. Each branch is named `release/{MAJOR}.{MINOR}` (e.g. `release/5.3`) and is forked from `main` as late as possible to minimize maintenance.
 
 Once a release branch is cut:
 
 - Only serious bug fixes go into the branch (i.e., CRAN errors)
 - Adopt an upstream-first policy: merge fixes into main first, then cherry-pick into the release branch to prevent regressions in future releases.
 - After adding a fix to the stable branch, bump the patch version and create a corresponding Git tag (following Semantic Versioning).
-
-TK.
 
 ### Cut a new release branch
 
@@ -52,15 +50,45 @@ TK.
 git push origin submit/{major.minor.version}
 ```
 
+Use the following template for your PR description:
+
+```
+Final updates before submitting `SeuratObject` v{MAJOR}.{MINOR}.{PATCH} to CRAN 🚀 
+
+- [x] Bump version
+- [x] Finalize changelog
+- [ ] [Reverse Dependency Checks](https://github.com/satijalab/seurat-object/actions/workflows/reverse_dependency_checks.yaml)
+- [ ] [win-builder](https://win-builder.r-project.org/) (R-release, R-devel, R-oldrel)
+- [ ] [macOS builder](https://mac.r-project.org/macbuilder/submit.html) (R-release, R-devel)
+- [ ] Update CRAN comments
+```
+
+### Run [Reverse Dependency Checks](https://github.com/satijalab/seurat-object/actions/workflows/reverse_dependency_checks.yaml)
+
+TK.
+
 ### Build the package
 
+Use the `satijalab/seurat-ci:latest` Docker image for a reproducible environment:
+
+```bash
+docker pull satijalab/seurat-ci:latest
+docker run --rm -it -v .:/seurat-object satijalab/seurat-ci:latest bash
+```
+
+From inside the container:
+
+```bash
+cd seurat/
+installDeps.r -s
+R CMD build .
+```
+
+### Submit package to the [win-builder](https://win-builder.r-project.org/) (R-release, R-devel, R-oldrel)
+
 TK.
 
-### Submit package to ...
-
-TK.
-
-### Submit package to ...
+### Submit package to the [macOS builder](https://mac.r-project.org/macbuilder/submit.html) (R-release, R-devel)
 
 TK.
 
@@ -77,9 +105,5 @@ TK.
 TK.
 
 ### Submit to CRAN
-
-TK.
-
-## Patch Releases
 
 TK.
