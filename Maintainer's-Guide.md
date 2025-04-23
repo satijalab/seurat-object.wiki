@@ -90,3 +90,18 @@ R CMD build .
 ### Rebuild the package
 
 ### Submit to CRAN
+
+### Tag the release
+
+### Update the `cran` branch
+
+```
+git fetch origin
+git checkout cran
+git reset --hard v{MAJOR}.{MINOR}-stable
+git push origin cran --force-with-lease
+```
+
+### Run [Documentation](https://github.com/satijalab/seurat-object/actions/workflows/documentation.yaml)
+
+This GitHub Action will rebuild the `pkgdown` documentation site and deploy it the GitHub Pages. Make sure the select the `Deploy to Pages` option. 
