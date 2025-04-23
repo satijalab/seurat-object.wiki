@@ -104,6 +104,6 @@ git reset --hard v{MAJOR}.{MINOR}-stable
 git push origin cran --force-with-lease
 ```
 
-### Run [Documentation](https://github.com/satijalab/seurat-object/actions/workflows/documentation.yaml)
+### Rebuild and deploy package docs
 
-This GitHub Action will rebuild the `pkgdown` documentation site and deploy it the GitHub Pages. Make sure the select the `Deploy to Pages` option. 
+Run the [Documentation](https://github.com/satijalab/seurat-object/actions/workflows/documentation.yaml) Action to rebuild the `pkgdown` site and deploy it the GitHub Pages. Make sure to select the `Deploy to Pages` option. 
