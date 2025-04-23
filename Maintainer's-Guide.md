@@ -2,7 +2,7 @@ This page is intended for members of the [satijalab](https://github.com/satijala
 
 # Initial Setup
 
-Same as for contributors, except there's no need to fork your own copy of the repository. With write access, you should be able to push up new branches directly. 
+Same as for contributors, except there's no need to fork your own copy of the repository since you should have write access. 
 
 # Pull Requests
 
