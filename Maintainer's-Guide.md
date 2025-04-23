@@ -14,7 +14,7 @@ Our release cycle follows a continuous delivery model backed by GitHub Actions. 
 
 ## Major & Minor releases
 
-On demand, we create minor release branches only when preparing a CRAN release. Each branch is named `release/{MAJOR}.{MINOR}` (e.g. `release/5.3`) and is forked from `main` as late as possible to minimize maintenance.
+On demand, we create minor release branches only when preparing a CRAN release. Each branch is named `{MAJOR}.{MINOR}-stable` (e.g. `5.2-stable`) and is forked from `main` as late as possible to minimize maintenance.
 
 Once a release branch is cut:
 
@@ -26,28 +26,24 @@ Once a release branch is cut:
 
 ```bash
 git fetch origin
-git checkout -b release/{major.minor}
-git push origin release/{major.minor}
+git checkout -b v{MAJOR}.{MINOR}-stable
+git push origin v{MAJOR}.{MINOR}-stable
 ```
 
 ### Start a new branch for final release prep
 
 ```bash
-git checkout -b submit/{major.minor.version}
+git checkout -b release/{major.minor.version}
 ```
 
 ### Bump the version
 
-TK.
-
 ### Finalize `news.md`
 
-TK.
-
-### Push & Open a PR against the release branch
+### Push & Open a PR against the stable branch
 
 ```bash
-git push origin submit/{major.minor.version}
+git push origin release/{major.minor.version}
 ```
 
 Use the following template for your PR description:
@@ -64,8 +60,6 @@ Final updates before submitting `SeuratObject` v{MAJOR}.{MINOR}.{PATCH} to CRAN 
 ```
 
 ### Run [Reverse Dependency Checks](https://github.com/satijalab/seurat-object/actions/workflows/reverse_dependency_checks.yaml)
-
-TK.
 
 ### Build the package
 
@@ -86,24 +80,12 @@ R CMD build .
 
 ### Submit package to the [win-builder](https://win-builder.r-project.org/) (R-release, R-devel, R-oldrel)
 
-TK.
-
 ### Submit package to the [macOS builder](https://mac.r-project.org/macbuilder/submit.html) (R-release, R-devel)
 
-TK.
-
-### Update `cran-comments.md`
-
-TK.
+### Update `cran-comments.md` and finalize the PR
 
 ### Merge the PR
 
-TK.
-
 ### Rebuild the package
 
-TK.
-
 ### Submit to CRAN
-
-TK.
