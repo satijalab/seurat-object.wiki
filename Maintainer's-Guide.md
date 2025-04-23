@@ -87,6 +87,8 @@ R CMD build .
 
 ### Merge the PR
 
+Make sure to do a squash merge.
+
 ### Rebuild the package
 
 ### Submit to CRAN
