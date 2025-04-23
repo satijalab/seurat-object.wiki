@@ -71,3 +71,7 @@ TK.
 ### Submit to CRAN
 
 TK.
+
+## Patch Releases
+
+TK.
