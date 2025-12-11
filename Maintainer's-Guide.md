@@ -97,7 +97,7 @@ Make sure to do a squash merge.
 
 ### Tag the release
 
-### Update the `cran` branch
+### Update the `main` and `cran` branches
 
 ```
 git fetch origin
@@ -106,6 +106,13 @@ git reset --hard v{MAJOR}.{MINOR}-stable
 git push origin cran --force-with-lease
 ```
 
+```
+git fetch origin
+git checkout main
+git reset --hard v{MAJOR}.{MINOR}-stable
+git push origin main --force-with-lease
+```
+
 ### Rebuild and deploy package docs
 
-Run the [Documentation](https://github.com/satijalab/seurat-object/actions/workflows/documentation.yaml) Action to rebuild the `pkgdown` site and deploy it the GitHub Pages. Make sure to select the `Deploy to Pages` option. 
+Run the [Documentation](https://github.com/satijalab/seurat-object/actions/workflows/documentation.yaml) Action from the `main` branch to rebuild the `pkgdown` site and deploy it the GitHub Pages. Make sure to select the `Deploy to Pages` option. 
