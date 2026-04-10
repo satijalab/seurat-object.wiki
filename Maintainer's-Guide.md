@@ -66,7 +66,9 @@ Final updates before submitting `SeuratObject` v{MAJOR}.{MINOR}.{PATCH} to CRAN 
 
 ### Build the package
 
-Use the `satijalab/seurat-ci:latest` Docker image for a reproducible environment:
+Use the `satijalab/seurat-ci:latest` Docker image for a reproducible environment.
+
+Run the following inside the `seurat-object` repository.
 
 ```bash
 docker pull satijalab/seurat-ci:latest
@@ -76,7 +78,7 @@ docker run --rm -it -v .:/seurat-object satijalab/seurat-ci:latest bash
 From inside the container:
 
 ```bash
-cd seurat/
+cd seurat-object/
 installDeps.r -s
 R CMD build .
 ```
